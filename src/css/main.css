@@ -1452,3 +1452,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .repair-gear { animation: none !important; will-change: auto; }
 }
+
+
+/* The tuning needle and signal lamps respond smoothly to fine frequency adjustments. */
+.radio-needle {
+  transition: left .18s ease-out;
+}
+.radio-bar {
+  transition: opacity .16s ease-out, background-color .16s ease-out, box-shadow .16s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio-needle,
+  .radio-bar {
+    transition: none !important;
+  }
+}

@@ -13,6 +13,12 @@ test('mechanical repair gears animate subtly and stop for reduced-motion prefere
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.repair-gear \{ animation: none !important;/);
 });
 
+test('radio tuning needle and signal lamps respond smoothly and respect reduced motion', () => {
+  assert.match(styles, /\.radio-needle \{\s*transition: left \.18s ease-out;/);
+  assert.match(styles, /\.radio-bar \{\s*transition: opacity \.16s ease-out, background-color \.16s ease-out, box-shadow \.16s ease-out;/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.radio-needle,\s*\.radio-bar \{\s*transition: none !important;/);
+});
+
 test('mechanical repair restores keyboard focus to the next available action after rerender', () => {
   assert.match(repair, /role="status" aria-live="polite" aria-atomic="true"/);
   assert.match(repair, /paint\(feedback\);\s*container\.querySelector\('\[data-action\]'\)\?\.focus\(\);/);
