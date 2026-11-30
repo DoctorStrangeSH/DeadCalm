@@ -220,3 +220,15 @@ Do not claim a mini-game is playable until it is integrated into the actual game
 - [x] Частые сигналы ползунков ограничены cooldown, чтобы не создавать непрерывный шум при перетаскивании.
 - [x] Добавлены регрессионные проверки наличия и подключения cue; существующая маршрутизация музыки и настройки громкости сохранены.
 - [ ] Ручная проверка громкости, тембра и воспроизведения в целевых браузерах остаётся NOT DONE.
+
+
+
+### Radio Tuning and Film Restoration — original hardware illustrations, 2026-11-30
+
+- [x] Created an original Marconi shortwave receiver SVG with wooden cabinet, frequency scale, cloth speaker grille and tuning controls.
+- [x] Created an original Blackford 35mm projector SVG with dual perforated reels, film path, optical gate and lens.
+- [x] Added semantic image alternatives and responsive figure framing.
+- [x] Kept the existing interactive frequency display, radio dial, projector reels, optical gate and transport mechanics intact; artwork is supplemental.
+- [x] Added both SVG assets to the Service Worker precache and advanced the visual cache version to v127.
+- [x] Added regression coverage for artwork presence, scene integration, retained interactive controls and offline precache.
+- [ ] Manual browser rendering review at desktop and mobile breakpoints remains NOT DONE.
