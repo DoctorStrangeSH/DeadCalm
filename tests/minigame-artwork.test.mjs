@@ -24,3 +24,8 @@ test('artwork supplements rather than replaces interactive hardware controls',()
  assert.match(radioScene,/class="radio-display"/); assert.match(radioScene,/class="radio-dial-wrap"/);
  assert.match(filmScene,/class="film-reel-stage"/); assert.match(filmScene,/class="film-gate"/);
 });
+
+test('scene markup does not contain escaped newline text before artwork figures',()=>{
+ assert.doesNotMatch(radioScene,/\\n\s*<figure class="radio-illustration"/);
+ assert.doesNotMatch(filmScene,/\\n\s*<figure class="film-illustration"/);
+});
