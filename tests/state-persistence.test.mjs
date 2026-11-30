@@ -672,7 +672,7 @@ test('save import downgrades unverified confirmed labels and preserves a visible
 });
 
 
-test('new-game reset commits a complete fresh campaign and removes the previous backup', () => {
+test('new-game reset replays a completed case from a clean state and removes the previous backup', () => {
   const keys = [
     'player', 'currentCase', 'campaign', 'flags', 'relationships', 'npcMemory',
     'socialGraph', 'knowledgeLedger', 'npcDailyLife', 'miniGameProgress',
@@ -687,9 +687,10 @@ test('new-game reset commits a complete fresh campaign and removes the previous 
   try {
     GameState.player = { name: 'Джон Риверс', reputation: 91 };
     GameState.currentCase = { id: 'case_001', clues: [{ id: 'old_clue' }], suspects: [], timeline: [], hypotheses: [] };
-    GameState.campaign = { caseId: 'case_001', day: 4, completed: false, ending: null };
-    GameState.flags = { day_4: true, old_choice: true };
+    GameState.campaign = { caseId: 'case_001', day: 5, completed: true, ending: 'open_case' };
+    GameState.flags = { day_5: true, day_4: true, old_choice: true, campaign_completed: true };
     GameState.relationships = { anna_holt: { trust: 90 } };
+    GameState.settings = { musicVolume: 0.31, sfxVolume: 0.42, textSpeed: 'slow' };
     GameState.npcMemory = { anna_holt: { met: true } };
     GameState.saveBlocked = true;
     Storage.save = (key, data) => {
@@ -704,7 +705,9 @@ test('new-game reset commits a complete fresh campaign and removes the previous 
 
     assert.equal(GameState.reset(), true);
     assert.equal(backupRemoved, true);
-    assert.equal(persisted.campaign.day, 1);
+    assert.deepEqual(persisted.campaign, { caseId: 'case_001', day: 1, completed: false, ending: null });
+    assert.deepEqual(persisted.settings, { musicVolume: 0.31, sfxVolume: 0.42, textSpeed: 'slow' });
+    assert.deepEqual(GameState.settings, { musicVolume: 0.31, sfxVolume: 0.42, textSpeed: 'slow' });
     assert.deepEqual(persisted.currentCase.hypotheses, []);
     assert.deepEqual(persisted.currentCase.clues, []);
     assert.deepEqual(persisted.flags, {});
