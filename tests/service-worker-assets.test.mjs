@@ -61,7 +61,7 @@ test('authored mechanical watch illustration is included in the offline precache
   assert.ok(match);
   const assets = JSON.parse(match[1]);
   assert.ok(assets.includes('/src/assets/minigames/mechanical-watch.svg'));
-  assert.match(source, /dead-calm-visual-v126/);
+  assert.match(source, /dead-calm-visual-v127/);
 });
 
 test('authored PWA icons are included in the Service Worker precache', async () => {
@@ -81,7 +81,7 @@ test('story-gated mini-game modules are included in the offline precache', async
   const assets = JSON.parse(match[1]);
   assert.ok(assets.includes('/src/js/components/minigame-lock-screen.js'));
   assert.ok(assets.includes('/src/js/systems/minigame-access.js'));
-  assert.match(source, /dead-calm-visual-v126/);
+  assert.match(source, /dead-calm-visual-v127/);
 });
 
 
@@ -137,4 +137,16 @@ test('every local JavaScript module reachable from the application entrypoint is
     const asset = '/' + relative(root, path).split(sep).join('/');
     assert.ok(assets.has(asset), 'dynamically routed scene is missing from Service Worker precache: ' + asset);
   }
+});
+
+
+
+test('radio and film authored hardware illustrations are included in the offline precache', async () => {
+  const source = await readFile(resolve(root, 'sw.js'), 'utf8');
+  const match = source.match(/const ASSETS = (\[[\s\S]*?\]);/);
+  assert.ok(match);
+  const assets = JSON.parse(match[1]);
+  assert.ok(assets.includes('/src/assets/minigames/shortwave-receiver.svg'));
+  assert.ok(assets.includes('/src/assets/minigames/35mm-archive-projector.svg'));
+  assert.match(source, /dead-calm-visual-v127/);
 });
