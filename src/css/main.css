@@ -1075,14 +1075,7 @@ body {
 .repair-index{border:1px solid #554832;padding:.55rem .8rem}
 .repair-layout{display:grid;grid-template-columns:minmax(240px,1.05fr) minmax(280px,.95fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;max-width:1120px;margin:2rem auto}
 .repair-art{min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #3b3327;background:radial-gradient(circle,#3b3020 0%,#171511 48%,#0b0b0a 78%)}
-.repair-glow{position:absolute;width:70%;height:70%;border-radius:50%;background:#c49a4b;filter:blur(75px);opacity:.12}
-.repair-watch{position:relative;width:min(72vw,330px);aspect-ratio:1;border-radius:50%;border:10px ridge #8c7146;background:radial-gradient(circle,#171511 0%,#090909 72%);box-shadow:0 0 0 5px #2d261b,0 24px 60px #000, inset 0 0 35px #9c783333}
-.repair-ring{position:absolute;border:2px solid #a78b58;border-radius:50%;inset:13%}
-.ring-inner{inset:25%;border-color:#625033;border-style:dashed}
-.repair-gear{position:absolute;color:#c5a572;text-shadow:0 0 12px #d0a65b77;font-size:3.8rem;line-height:1}
-.gear-one{left:20%;top:28%}.gear-two{right:17%;top:42%;font-size:3rem}.gear-three{left:40%;bottom:16%;font-size:2.6rem}
-.repair-spring{position:absolute;width:30%;height:16%;left:35%;top:41%;border:4px double #c5a572;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 14px #c5a57255}
-.repair-pin{position:absolute;width:12px;height:12px;border-radius:50%;background:#e2c17e;left:48%;top:49%;box-shadow:0 0 18px #e2c17e}
+.repair-watch-asset{display:block;width:min(78%,440px);height:auto;max-height:520px;object-fit:contain;filter:drop-shadow(0 22px 34px #0009)}
 .repair-art-caption{position:absolute;bottom:1rem}
 .repair-panel{max-width:520px}
 .repair-step{color:#c5a572}
@@ -1097,7 +1090,7 @@ body {
 .repair-meta{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #393329;margin-top:1.5rem;padding-top:1rem;letter-spacing:.08em}
 .repair-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #332d23;padding-top:1rem;gap:1rem}
 .repair-footer button{background:none;color:#9b8159;font:inherit;cursor:pointer}
-@media(max-width:760px){.repair-layout{grid-template-columns:1fr;margin:1rem auto}.repair-art{min-height:270px}.repair-watch{width:min(62vw,250px)}.repair-header{flex-direction:column}.repair-footer{align-items:flex-start;flex-direction:column}.repair-meta{font-size:.58rem}}
+@media(max-width:760px){.repair-layout{grid-template-columns:1fr;margin:1rem auto}.repair-art{min-height:270px}.repair-header{flex-direction:column}.repair-footer{align-items:flex-start;flex-direction:column}.repair-meta{font-size:.58rem}}
 @media(prefers-reduced-motion:reduce){.repair-actions button{transition:none}}
 
 /* Analog radio tuning mini-game */
@@ -1196,17 +1189,6 @@ body {
     linear-gradient(145deg, #26383a, #101d22 70%, #091216);
   box-shadow: inset 0 0 75px #0009, 0 18px 42px #0007;
 }
-.repair-glow { background: #d0a86a; opacity: .08; }
-.repair-watch {
-  border-color: #82775f;
-  background: radial-gradient(circle, #1a292b 0%, #0b1418 72%);
-  box-shadow: 0 0 0 5px #1c2d31, 0 24px 60px #000b, inset 0 0 35px #b6c6b322;
-}
-.repair-ring { border-color: #a9946e; }
-.ring-inner { border-color: #637875; }
-.repair-gear { color: #b8a47e; text-shadow: 0 0 12px #d0b78333; }
-.repair-spring { border-color: #aebbb1; box-shadow: 0 0 14px #aebbb133; }
-.repair-pin { background: #d7b77e; box-shadow: 0 0 18px #d7b77e88; }
 .repair-description,.radio-description { color: #d0d7d0; }
 .repair-feedback,.radio-feedback {
   border-left-color: #bd9a64;
@@ -1432,26 +1414,6 @@ body {
 }
 
 
-/* Subtle mechanical motion for the watch assembly; never animate under reduced-motion preferences. */
-.repair-gear {
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-.repair-gear.gear-one { animation: repair-gear-turn 28s linear infinite; }
-.repair-gear.gear-two { animation: repair-gear-turn-reverse 21s linear infinite; }
-.repair-gear.gear-three { animation: repair-gear-turn 36s linear infinite; }
-
-@keyframes repair-gear-turn {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes repair-gear-turn-reverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .repair-gear { animation: none !important; will-change: auto; }
-}
 
 
 /* The tuning needle and signal lamps respond smoothly to fine frequency adjustments. */

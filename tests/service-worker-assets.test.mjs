@@ -55,6 +55,15 @@ test('retired prototype minigames and debug scenes are absent from the release p
 });
 
 
+test('authored mechanical watch illustration is included in the offline precache', async () => {
+  const source = await readFile(resolve(root, 'sw.js'), 'utf8');
+  const match = source.match(/const ASSETS = (\[[\s\S]*?\]);/);
+  assert.ok(match);
+  const assets = JSON.parse(match[1]);
+  assert.ok(assets.includes('/src/assets/minigames/mechanical-watch.svg'));
+  assert.match(source, /dead-calm-visual-v126/);
+});
+
 test('authored PWA icons are included in the Service Worker precache', async () => {
   const source = await readFile(resolve(root, 'sw.js'), 'utf8');
   const match = source.match(/const ASSETS = (\[[\s\S]*?\]);/);

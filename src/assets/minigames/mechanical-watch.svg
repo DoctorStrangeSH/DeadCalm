@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Разобранный механизм карманных часов</title>
+  <desc id="desc">Старинный часовой механизм в латунном корпусе: три сцепленные шестерни, заводная пружина, анкер и рубиновые опоры.</desc>
+  <defs>
+    <radialGradient id="case" cx="38%" cy="28%" r="78%"><stop offset="0" stop-color="#52615b"/><stop offset=".48" stop-color="#263536"/><stop offset="1" stop-color="#0a1114"/></radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d9a0"/><stop offset=".24" stop-color="#8f7447"/><stop offset=".5" stop-color="#d0b77e"/><stop offset=".76" stop-color="#5d4b31"/><stop offset="1" stop-color="#c5a36b"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9e0d5"/><stop offset=".35" stop-color="#71827c"/><stop offset=".7" stop-color="#293b3d"/><stop offset="1" stop-color="#c0c9bd"/></linearGradient>
+    <radialGradient id="ruby"><stop offset="0" stop-color="#ffb5a2"/><stop offset=".38" stop-color="#9f4038"/><stop offset="1" stop-color="#381c20"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <g id="gear">
+      <circle r="104" fill="#10191a" stroke="url(#brass)" stroke-width="9"/>
+      <circle r="91" fill="none" stroke="#d4bd8b" stroke-width="3" stroke-dasharray="3 8" opacity=".8"/>
+      <g fill="url(#brass)" stroke="#4b402d" stroke-width="2">
+        <rect x="-12" y="-124" width="24" height="43" rx="4"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(30)"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(60)"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(90)"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(120)"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(150)"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(180)"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(210)"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(240)"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(270)"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(300)"/>
+        <rect x="-12" y="-124" width="24" height="43" rx="4" transform="rotate(330)"/>
+      </g>
+      <g stroke="url(#brass)" stroke-width="15" stroke-linecap="round"><path d="M0 -77V-18"/><path d="M67 39L16 9"/><path d="M-67 39L-16 9"/></g>
+      <circle r="49" fill="#172427" stroke="url(#brass)" stroke-width="8"/>
+      <circle r="28" fill="url(#steel)" stroke="#51432e" stroke-width="4"/>
+      <circle r="10" fill="url(#ruby)" stroke="#e0b98b" stroke-width="3"/>
+      <circle r="4" fill="#f3e5bf"/>
+    </g>
+  </defs>
+  <ellipse cx="400" cy="690" rx="260" ry="48" fill="#000" opacity=".6" filter="url(#shadow)"/>
+  <circle cx="400" cy="390" r="330" fill="#000" opacity=".35" filter="url(#glow)"/>
+  <circle cx="400" cy="385" r="326" fill="url(#case)" stroke="#111a1b" stroke-width="24"/>
+  <circle cx="400" cy="385" r="309" fill="none" stroke="url(#brass)" stroke-width="15"/>
+  <circle cx="400" cy="385" r="291" fill="none" stroke="#d8c18e" stroke-width="2" opacity=".55"/>
+  <circle cx="400" cy="385" r="275" fill="none" stroke="#0a1112" stroke-width="8"/>
+  <g stroke="#c9b17d" stroke-width="5" opacity=".72"><path d="M400 102v24M400 644v24M117 385h24M659 385h24"/><path d="M200 185l17 17M583 568l17 17M600 185l-17 17M217 568l-17-17"/></g>
+  <g transform="translate(282 300)"><g id="gear-left"><use href="#gear"/></g></g>
+  <g transform="translate(505 410) scale(.72)"><g id="gear-right"><use href="#gear"/></g></g>
+  <g transform="translate(350 540) scale(.52)"><g id="gear-bottom"><use href="#gear"/></g></g>
+  <g id="mainspring">
+    <path d="M455 220c52-35 106-7 99 40-5 34-44 48-74 31-31-18-22-60 8-66 23-5 39 15 31 34-7 16-27 17-35 5" fill="none" stroke="#0b1214" stroke-width="21" stroke-linecap="round"/>
+    <path d="M455 220c52-35 106-7 99 40-5 34-44 48-74 31-31-18-22-60 8-66 23-5 39 15 31 34-7 16-27 17-35 5" fill="none" stroke="url(#steel)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M455 220l-23-18 5 31" fill="none" stroke="url(#brass)" stroke-width="9" stroke-linejoin="round"/>
+  </g>
+  <g id="escapement" transform="translate(515 235)">
+    <path d="M0 0l-30 20 18 18 25-16 23 23 16-18-21-26 8-27-23-7z" fill="url(#steel)" stroke="#1b292b" stroke-width="6"/>
+    <circle r="13" fill="url(#ruby)" stroke="#e0c18c" stroke-width="4"/>
+    <path d="M-54-42l-16-15M48 54l17 15" stroke="url(#brass)" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g fill="url(#ruby)" stroke="#d9bd8b" stroke-width="4"><circle cx="282" cy="300" r="13"/><circle cx="505" cy="410" r="11"/><circle cx="350" cy="540" r="9"/><circle cx="515" cy="235" r="8"/></g>
+  <g fill="none" stroke="#d5c293" opacity=".55"><path d="M168 465c45 45 90 61 134 66M435 585c48-3 91-25 119-62"/><path d="M183 250l25-28 25 8M570 310l25 24-9 25"/></g>
+  <g fill="#e1cfaa" font-family="Georgia,serif" font-size="16" letter-spacing="3" opacity=".8"><text x="400" y="735" text-anchor="middle">BLACKFORD · HOROLOGY WORKS</text></g>
+  <style>
+    #gear-left,#gear-right,#gear-bottom { transform-box: fill-box; transform-origin: center; }
+    #gear-left { animation: turn-clockwise 28s linear infinite; }
+    #gear-right { animation: turn-counter 21s linear infinite; }
+    #gear-bottom { animation: turn-clockwise 36s linear infinite; }
+    @keyframes turn-clockwise { to { transform: rotate(360deg); } }
+    @keyframes turn-counter { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @media (prefers-reduced-motion: reduce) { #gear-left,#gear-right,#gear-bottom { animation: none !important; } }
+  </style>
+</svg>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dead-calm-visual-v125';
+const CACHE_NAME = 'dead-calm-visual-v126';
 const ASSETS = [
   "/",
   "/index.html",
@@ -12,6 +12,7 @@ const ASSETS = [
   "/src/assets/backgrounds/blackford-precinct.webp",
   "/src/assets/backgrounds/blackford-rusty-anchor.webp",
   "/src/assets/backgrounds/holt-office.webp",
+  "/src/assets/minigames/mechanical-watch.svg",
   "/src/assets/portraits/anna-holt-tension.webp",
   "/src/assets/portraits/anna-holt-warmth.webp",
   "/src/assets/portraits/anna-holt-withdrawal.webp",

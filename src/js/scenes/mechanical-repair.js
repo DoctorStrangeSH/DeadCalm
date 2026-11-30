@@ -28,12 +28,8 @@ export function render(container) {
           <span class="repair-index">МЕХАНИКА I</span>
         </header>
         <div class="repair-layout">
-          <div class="repair-art" role="img" aria-label="Схематичное изображение разобранного часового механизма">
-            <div class="repair-glow"></div><div class="repair-watch">
-              <div class="repair-ring ring-outer"></div><div class="repair-ring ring-inner"></div>
-              <div class="repair-gear gear-one">✥</div><div class="repair-gear gear-two">✥</div><div class="repair-gear gear-three">✥</div>
-              <div class="repair-spring"></div><div class="repair-pin"></div>
-            </div>
+          <div class="repair-art" role="img" aria-label="Разобранный механизм карманных часов: латунные шестерни, заводная пружина и анкер">
+            <img class="repair-watch-asset" src="src/assets/minigames/mechanical-watch.svg" alt="" aria-hidden="true">
             <div class="repair-art-caption">PLATE 04 · SPRING ASSEMBLY</div>
           </div>
           <div class="repair-panel">

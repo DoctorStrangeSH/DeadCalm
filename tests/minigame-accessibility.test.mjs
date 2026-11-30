@@ -6,11 +6,17 @@ const repair = readFileSync(new URL('../src/js/scenes/mechanical-repair.js', imp
 const radio = readFileSync(new URL('../src/js/scenes/radio-tuning.js', import.meta.url), 'utf8');
 const film = readFileSync(new URL('../src/js/scenes/film-restoration.js', import.meta.url), 'utf8');
 const styles = readFileSync(new URL('../src/css/main.css', import.meta.url), 'utf8');
+const watchAsset = readFileSync(new URL('../src/assets/minigames/mechanical-watch.svg', import.meta.url), 'utf8');
 
-test('mechanical repair gears animate subtly and stop for reduced-motion preferences', () => {
-  assert.match(styles, /\.repair-gear\.gear-one \{ animation: repair-gear-turn 28s linear infinite; \}/);
-  assert.match(styles, /\.repair-gear\.gear-two \{ animation: repair-gear-turn-reverse 21s linear infinite; \}/);
-  assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.repair-gear \{ animation: none !important;/);
+test('mechanical repair uses an authored animated watch illustration with reduced-motion support', () => {
+  assert.match(repair, /src="src\/assets\/minigames\/mechanical-watch\.svg"/);
+  assert.match(repair, /role="img" aria-label="Разобранный механизм карманных часов/);
+  assert.match(watchAsset, /<title id="title">Разобранный механизм карманных часов/);
+  assert.match(watchAsset, /id="gear-left"/);
+  assert.match(watchAsset, /id="gear-right"/);
+  assert.match(watchAsset, /id="mainspring"/);
+  assert.match(watchAsset, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(styles, /\.repair-watch-asset\{display:block;width:min\(78%,440px\)/);
 });
 
 test('radio tuning needle and signal lamps respond smoothly and respect reduced motion', () => {
