@@ -1,4 +1,5 @@
 import { Events } from '../core/events.js';
+import { Audio, getMiniGameResultCue } from '../core/audio.js';
 import { GameState } from '../core/state.js';
 import { recordCase001MiniGameEvidence } from '../systems/case-001-evidence.js';
 import { adjustFilmTransport, advanceFilm, canAdvanceFilm, createFilmRestorationSession, getFilmRestorationSummary, restoreFilmFrame, testFilmProjection } from '../systems/film-restoration.js';
@@ -97,12 +98,14 @@ export function render(container) {
       adjustFilmTransport(session,{tension:Number(tension.value)});
       container.querySelector('#film-tension-value').textContent=session.tension+'%';
       tension.setAttribute('aria-valuetext', session.tension + ' процентов');
+      Audio.playSfx('film-adjust');
       refreshTransport();
     });
     speed.addEventListener('input', () => {
       adjustFilmTransport(session,{speed:Number(speed.value)});
       container.querySelector('#film-speed-value').textContent=session.speed+'×';
       speed.setAttribute('aria-valuetext', session.speed + ' раза');
+      Audio.playSfx('film-adjust');
       refreshTransport();
     });
     if (tool && defect && !frame.restored) tool.addEventListener('input',()=>{
@@ -112,11 +115,13 @@ export function render(container) {
     });
     if (defect && !frame.restored) container.querySelector('#film-restore').addEventListener('click',()=>{
       const ok=restoreFilmFrame(session,defect.action,Number(tool.value));
+      Audio.playSfx(ok ? 'film-splice' : 'film-damage');
       draw(ok?defect.success:defect.failure);
     });
     container.querySelector('#film-advance').addEventListener('click',()=>{
       if(session.phase==='projection'){ project(); return; }
       const result=advanceFilm(session);
+      if(result?.advanced) Audio.playSfx('film-transport');
       if(!result?.advanced){ draw(result?.reason==='unsafe_transport'?'Протяжка остановлена. Снизьте скорость и настройте натяжение.':'Сначала завершите реставрацию кадра.'); return; }
       draw(result.phase==='projection'?'Все кадры обработаны. Запустите контрольную проекцию.':'Следующий участок плёнки остановлен. Проверьте повреждение.');
     });
@@ -129,6 +134,7 @@ export function render(container) {
     if(!result)return;
     completed=true;
     const quality=result.outcome==='success'?100:result.outcome==='partial'?70:30;
+    Audio.playSfx(getMiniGameResultCue(result.outcome));
     GameState.recordMiniGameResult({type:'film-restoration',outcome:result.outcome,quality});
     recordCase001MiniGameEvidence(GameState, 'film-restoration', { outcome: result.outcome, quality });
     Events.emit('minigame:completed',{type:'film-restoration',outcome:result.outcome,quality});

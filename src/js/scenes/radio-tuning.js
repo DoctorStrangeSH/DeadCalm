@@ -1,4 +1,5 @@
 import { Events } from '../core/events.js';
+import { Audio, getMiniGameResultCue } from '../core/audio.js';
 import { GameState } from '../core/state.js';
 import { recordCase001MiniGameEvidence } from '../systems/case-001-evidence.js';
 import { createRadioSession, tuneRadio, adjustRadioFilter, getRadioSignal, completeRadioSession } from '../systems/radio-tuning.js';
@@ -79,16 +80,21 @@ export function render(container) {
     };
     frequency.addEventListener('input', () => {
       tuneRadio(session, Number(frequency.value));
+      Audio.playSfx('radio-tune');
       updateReadouts('Вы меняете частоту. Прислушайтесь: голос уже ближе или всё ещё скрыт шумом?');
     });
     filter.addEventListener('input', () => {
       adjustRadioFilter(session, Number(filter.value));
+      Audio.playSfx('radio-static');
       updateReadouts('Фильтр изменён. Слишком узкая настройка может обрезать сам голос.');
     });
     container.querySelector('#radio-finish').addEventListener('click', () => {
       const result = completeRadioSession(session);
       if (!result) return;
       finished = true;
+      const resultCue = getMiniGameResultCue(result.result);
+      if (resultCue) Audio.playSfx(resultCue);
+      else if (result.result === 'fragmented') Audio.playSfx('radio-fragment');
       const copy = result.result === 'clear'
         ? 'Передача различима. Вы смогли выделить голос из ночного эфира.'
         : result.result === 'fragmented'

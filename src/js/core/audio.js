@@ -26,7 +26,18 @@ const SOUND_CUES = Object.freeze({
   'clue-found': [{ frequency: 523.25, duration: 0.22, volume: 0.045 }, { frequency: 659.25, delay: 0.11, duration: 0.24, volume: 0.04 }, { frequency: 783.99, delay: 0.23, duration: 0.32, volume: 0.035 }],
   success: [{ frequency: 523.25, duration: 0.18, volume: 0.04 }, { frequency: 659.25, delay: 0.1, duration: 0.2, volume: 0.04 }, { frequency: 783.99, delay: 0.2, duration: 0.28, volume: 0.04 }],
   failure: [{ frequency: 196, duration: 0.22, volume: 0.045, wave: 'triangle' }, { frequency: 155.56, delay: 0.12, duration: 0.3, volume: 0.04, wave: 'triangle' }],
-  'minigame-action': [{ frequency: 420, duration: 0.035, volume: 0.025, wave: 'triangle' }]
+  'minigame-action': [{ frequency: 420, duration: 0.035, volume: 0.025, wave: 'triangle' }],
+  'watch-inspect': [{ frequency: 880, duration: 0.035, volume: 0.018, wave: 'triangle' }, { frequency: 1174.66, delay: 0.045, duration: 0.055, volume: 0.012, wave: 'sine' }],
+  'watch-release': [{ frequency: 196, duration: 0.12, volume: 0.035, wave: 'triangle' }, { frequency: 293.66, delay: 0.035, duration: 0.18, volume: 0.025, wave: 'sine' }],
+  'watch-align': [{ frequency: 659.25, duration: 0.045, volume: 0.025, wave: 'triangle' }, { frequency: 987.77, delay: 0.04, duration: 0.12, volume: 0.02, wave: 'sine' }],
+  'watch-damage': [{ frequency: 164.81, duration: 0.13, volume: 0.035, wave: 'sawtooth' }, { frequency: 123.47, delay: 0.07, duration: 0.2, volume: 0.03, wave: 'triangle' }],
+  'radio-static': [{ frequency: 1450, duration: 0.035, volume: 0.012, wave: 'square' }, { frequency: 610, delay: 0.025, duration: 0.045, volume: 0.01, wave: 'sawtooth' }, { frequency: 1830, delay: 0.075, duration: 0.025, volume: 0.008, wave: 'square' }],
+  'radio-tune': [{ frequency: 392, duration: 0.045, volume: 0.012, wave: 'sine' }, { frequency: 415.3, delay: 0.035, duration: 0.055, volume: 0.01, wave: 'triangle' }],
+  'radio-fragment': [{ frequency: 440, duration: 0.09, volume: 0.018, wave: 'sine' }, { frequency: 523.25, delay: 0.13, duration: 0.06, volume: 0.012, wave: 'sine' }],
+  'film-adjust': [{ frequency: 260, duration: 0.035, volume: 0.012, wave: 'triangle' }],
+  'film-transport': [{ frequency: 82.41, duration: 0.22, volume: 0.022, wave: 'sawtooth' }, { frequency: 123.47, delay: 0.08, duration: 0.18, volume: 0.014, wave: 'sine' }],
+  'film-splice': [{ frequency: 1046.5, duration: 0.025, volume: 0.026, wave: 'triangle' }, { frequency: 783.99, delay: 0.035, duration: 0.075, volume: 0.018, wave: 'sine' }],
+  'film-damage': [{ frequency: 146.83, duration: 0.17, volume: 0.028, wave: 'sawtooth' }, { frequency: 110, delay: 0.08, duration: 0.22, volume: 0.025, wave: 'triangle' }]
 });
 
 /**
@@ -152,7 +163,8 @@ export const Audio = {
     if (!cue) return;
     const now = this._ctx.currentTime;
     const last = this._lastCueAt.get(name);
-    const cooldown = name === 'ui-adjust' ? 0.075 : 0.025;
+    const cooldowns = { 'ui-adjust': 0.075, 'radio-tune': 0.14, 'radio-static': 0.18, 'film-adjust': 0.16, 'film-transport': 0.28 };
+    const cooldown = cooldowns[name] ?? 0.025;
     if (last !== undefined && now - last < cooldown) return;
     this._lastCueAt.set(name, now);
     for (const note of cue) {

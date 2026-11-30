@@ -1,4 +1,5 @@
 import { Events } from '../core/events.js';
+import { Audio, getMiniGameResultCue } from '../core/audio.js';
 import { GameState } from '../core/state.js';
 import { recordCase001MiniGameEvidence } from '../systems/case-001-evidence.js';
 import { createRepairSession, inspectMechanism, releasePressure, alignComponent, testMechanism, getRepairSummary } from '../systems/mechanical-repair.js';
@@ -50,6 +51,13 @@ export function render(container) {
       </section>`;
     container.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => {
       const action = button.dataset.action;
+      const actionCues = {
+        'inspect-good': 'watch-inspect', 'inspect-wrong': 'watch-inspect',
+        'release-safe': 'watch-release', 'release-force': 'watch-damage',
+        'align-good': 'watch-align', 'align-wrong': 'watch-damage',
+        'test-force': 'watch-damage'
+      };
+      if (actionCues[action]) Audio.playSfx(actionCues[action]);
       let feedback = '';
       if (action === 'inspect-good') { inspectMechanism(session, 'spring_under_tension'); feedback = 'Вы заметили, где пружина удерживает напряжение.'; }
       if (action === 'inspect-wrong') { inspectMechanism(session, 'loose_gear'); feedback = 'Нет. Колесо свободно. Попробуйте осмотреть пружину ещё раз.'; }
@@ -57,7 +65,7 @@ export function render(container) {
       if (action === 'release-force') { releasePressure(session, 'force'); feedback = 'Резкий рывок повредил край пружины. Можно продолжить осторожнее.'; }
       if (action === 'align-good') { alignComponent(session, 'tooth_mark'); feedback = 'Зубец встал точно на отметку.'; }
       if (action === 'align-wrong') { alignComponent(session, 'reverse_tooth'); feedback = 'Деталь не входит в паз. Попробуйте изменить положение.'; }
-      if (action === 'test-safe') { testMechanism(session, 'wind_gently'); feedback = 'Часы запущены.'; Events.emit('minigame:completed', { type: 'mechanical-repair', outcome: session.outcome }); GameState.recordMiniGameResult({ type: 'mechanical-repair', outcome: session.outcome }); recordCase001MiniGameEvidence(GameState, 'mechanical-repair', { outcome: session.outcome }); }
+      if (action === 'test-safe') { testMechanism(session, 'wind_gently'); Audio.playSfx(getMiniGameResultCue(session.outcome)); feedback = 'Часы запущены.'; Events.emit('minigame:completed', { type: 'mechanical-repair', outcome: session.outcome }); GameState.recordMiniGameResult({ type: 'mechanical-repair', outcome: session.outcome }); recordCase001MiniGameEvidence(GameState, 'mechanical-repair', { outcome: session.outcome }); }
       if (action === 'test-force') { testMechanism(session, 'force'); feedback = 'Слишком резкое движение. Проверьте механизм ещё раз.'; }
       if (action === 'again') { render(container); return; }
       if (action === 'exit') { Events.emit('navigate', { scene: 'office' }); return; }
