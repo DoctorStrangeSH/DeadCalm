@@ -1467,3 +1467,35 @@ body {
     transition: none !important;
   }
 }
+
+
+/* Film transport animation is coupled to the existing safe-tension state. */
+.film-reel {
+  transform: rotate(0deg);
+}
+.film-machine.transport-running .film-reel.reel-left {
+  animation: film-reel-turn 12s linear infinite;
+}
+.film-machine.transport-running .film-reel.reel-right {
+  animation: film-reel-turn-reverse 17s linear infinite;
+}
+.film-machine.transport-running .film-lamp {
+  animation: film-lamp-pulse 2.8s ease-in-out infinite;
+}
+@keyframes film-reel-turn {
+  to { transform: rotate(360deg); }
+}
+@keyframes film-reel-turn-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes film-lamp-pulse {
+  0%, 100% { opacity: .7; box-shadow: 0 0 6px #d7b77966; }
+  50% { opacity: 1; box-shadow: 0 0 13px #d7b779; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-machine.transport-running .film-reel,
+  .film-machine.transport-running .film-lamp {
+    animation: none !important;
+  }
+}

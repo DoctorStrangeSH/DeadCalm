@@ -32,6 +32,14 @@ test('radio tuning exposes changing frequency and filter values to assistive tec
   assert.match(radio, /id="radio-feedback" role="status" aria-live="polite" aria-atomic="true"/);
 });
 
+test('film reels rotate only while transport is safe and stop for reduced motion', () => {
+  assert.match(film, /film-machine \$\{safe\?'transport-running':''\}/);
+  assert.match(film, /classList\.toggle\('transport-running', ok\)/);
+  assert.match(styles, /\.film-machine\.transport-running \.film-reel\.reel-left \{\s*animation: film-reel-turn 12s linear infinite;/);
+  assert.match(styles, /\.film-machine\.transport-running \.film-reel\.reel-right \{\s*animation: film-reel-turn-reverse 17s linear infinite;/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.film-machine\.transport-running \.film-reel,/);
+});
+
 test('film restoration exposes changing transport and tool values to assistive technology', () => {
   assert.match(film, /tension\.setAttribute\('aria-valuetext', session\.tension \+ ' процентов'\)/);
   assert.match(film, /speed\.setAttribute\('aria-valuetext', session\.speed \+ ' раза'\)/);

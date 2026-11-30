@@ -34,7 +34,7 @@ export function render(container) {
         </header>
         <div class="film-workspace">
           <div class="film-machine-column">
-            <div class="film-machine">
+            <div class="film-machine ${safe?'transport-running':''}">
               <div class="film-machine-top"><span>BLACKFORD OPTICAL</span><span>MODEL 35 / 1949</span></div>
               <div class="film-reel-stage">
                 <div class="film-reel reel-left"><i></i><b></b></div>
@@ -89,6 +89,7 @@ export function render(container) {
       const status = container.querySelector('#film-transport-status');
       container.querySelector('#film-machine-state').textContent = ok ? 'STABLE' : 'CHECK TENSION';
       status.className = 'film-transport-status '+(ok?'safe':'warning');
+      container.querySelector('.film-machine').classList.toggle('transport-running', ok);
       status.textContent = ok ? 'НАТЯЖЕНИЕ В ДОПУСТИМОМ ДИАПАЗОНЕ' : 'ВНИМАНИЕ: РИСК ПОВРЕЖДЕНИЯ ПЛЁНКИ';
       container.querySelector('#film-advance').disabled = !canAdvanceFilm(session);
     }
