@@ -1430,3 +1430,25 @@ body {
     transition: none !important;
   }
 }
+
+
+/* Subtle mechanical motion for the watch assembly; never animate under reduced-motion preferences. */
+.repair-gear {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.repair-gear.gear-one { animation: repair-gear-turn 28s linear infinite; }
+.repair-gear.gear-two { animation: repair-gear-turn-reverse 21s linear infinite; }
+.repair-gear.gear-three { animation: repair-gear-turn 36s linear infinite; }
+
+@keyframes repair-gear-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes repair-gear-turn-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .repair-gear { animation: none !important; will-change: auto; }
+}

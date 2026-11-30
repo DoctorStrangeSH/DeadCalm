@@ -7,6 +7,12 @@ const radio = readFileSync(new URL('../src/js/scenes/radio-tuning.js', import.me
 const film = readFileSync(new URL('../src/js/scenes/film-restoration.js', import.meta.url), 'utf8');
 const styles = readFileSync(new URL('../src/css/main.css', import.meta.url), 'utf8');
 
+test('mechanical repair gears animate subtly and stop for reduced-motion preferences', () => {
+  assert.match(styles, /\.repair-gear\.gear-one \{ animation: repair-gear-turn 28s linear infinite; \}/);
+  assert.match(styles, /\.repair-gear\.gear-two \{ animation: repair-gear-turn-reverse 21s linear infinite; \}/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{\s*\.repair-gear \{ animation: none !important;/);
+});
+
 test('mechanical repair restores keyboard focus to the next available action after rerender', () => {
   assert.match(repair, /role="status" aria-live="polite" aria-atomic="true"/);
   assert.match(repair, /paint\(feedback\);\s*container\.querySelector\('\[data-action\]'\)\?\.focus\(\);/);

@@ -165,3 +165,13 @@ Do not claim a mini-game is playable until it is integrated into the actual game
 - **Accessibility baseline:** видимый `:focus-visible` для интерактивных элементов, 44 px для кнопок, 22 px для ползунков, вертикальная прокрутка не блокируется жестом на range controls; статусы эфира объявляются через `aria-live`, шкалы эфира и реставрации размечены как `progressbar`. CSS учитывает `prefers-reduced-motion`.
 - **Offline integration:** `minigame-access.js` и `minigame-lock-screen.js` включены в Service Worker precache; cache key обновлён до `dead-calm-visual-v104`. `tests/service-worker-assets.test.mjs` проверяет оба пути.
 - Последний CI после обновления precache: run `44874881467`, **299/299, 0 failures**.
+
+
+
+### Mechanical Repair — restrained gear motion, 2026-11-30
+
+- [x] Добавлено медленное встречное вращение трёх декоративных шестерён, чтобы механизм перестал выглядеть полностью статичным.
+- [x] Анимация отключается при системной настройке `prefers-reduced-motion`; логика ремонта и результаты попыток не менялись.
+- [x] Добавлена автоматическая проверка анимации и reduced-motion поведения.
+- [ ] Авторская painted-иллюстрация механизма и отдельный звук остаются вне этого небольшого шага и не считаются готовыми.
+- [ ] Ручная проверка движения и производительности в браузере остаётся NOT DONE.
