@@ -196,3 +196,55 @@ test('both committed endings survive a fresh application session and reload with
     else delete globalThis.localStorage;
   }
 });
+
+
+test('a completed ending can be followed by a clean replay of the same case', () => {
+  const keys = ['player', 'currentCase', 'campaign', 'flags', 'relationships', 'npcMemory',
+    'socialGraph', 'knowledgeLedger', 'npcDailyLife', 'miniGameProgress', 'notebook',
+    'settings', 'saveBlocked', 'saveStatus'];
+  const previousState = Object.fromEntries(keys.map(key => [key, structuredClone(GameState[key])]));
+  const previousSave = Storage.save;
+  const previousRemoveBackup = Storage.removeBackup;
+  const removedBackups = [];
+
+  try {
+    Storage.save = () => true;
+    Storage.removeBackup = key => { removedBackups.push(key); return true; };
+    for (const ending of ['open_case', 'price_of_silence']) {
+      GameState.saveBlocked = false;
+      GameState.settings = { musicVolume: 0.25, sfxVolume: 0.75, textSpeed: 'fast' };
+      GameState.campaign = { caseId: 'case_001', day: 5, completed: false, ending: null };
+      const endingClues = [...required];
+      if (ending === 'open_case') endingClues.push('restored_film_frame');
+      else endingClues.push('sebastian_sealed_confession');
+      GameState.currentCase = {
+        id: 'case_001',
+        clues: endingClues.map(id => ({ id, name: id, quality: id === 'restored_film_frame' ? 100 : undefined })),
+        suspects: [], timeline: [], hypotheses: []
+      };
+      GameState.flags = { day_2: true, day_3: true, day_4: true, day_5: true, old_ending_flag: true };
+
+      assert.equal(GameState.completeCampaign(ending), true, ending + ' must finish before replay');
+      assert.equal(GameState.campaign.completed, true);
+      assert.equal(GameState.campaign.ending, ending);
+
+      assert.equal(GameState.reset(), true, 'player must be able to start the case again after ' + ending);
+      assert.equal(GameState.campaign.caseId, 'case_001');
+      assert.equal(GameState.campaign.day, 1);
+      assert.equal(GameState.campaign.completed, false);
+      assert.equal(GameState.campaign.ending, null);
+      assert.deepEqual(GameState.flags, {});
+      assert.deepEqual(GameState.currentCase.clues, []);
+      assert.deepEqual(GameState.currentCase.suspects, []);
+      assert.deepEqual(GameState.currentCase.timeline, []);
+      assert.deepEqual(GameState.currentCase.hypotheses, []);
+      assert.deepEqual(GameState.settings, { musicVolume: 0.25, sfxVolume: 0.75, textSpeed: 'fast' });
+    }
+    assert.equal(removedBackups.length, 2, 'each successful replay reset removes only its previous save backup');
+    assert.deepEqual(removedBackups, ['gameState', 'gameState']);
+  } finally {
+    Storage.save = previousSave;
+    Storage.removeBackup = previousRemoveBackup;
+    Object.assign(GameState, previousState);
+  }
+});
