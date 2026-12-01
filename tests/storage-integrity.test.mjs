@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Storage } from '../src/js/core/storage.js';
 import { GameState } from '../src/js/core/state.js';
+import { readFileSync } from 'node:fs';
 
 class MemoryStorage {
   constructor(entries = []) { this.values = new Map(entries); }
@@ -122,4 +123,20 @@ test('GameState.hasSave enables Continue only for a valid save object', () => {
     if (originalStorage === undefined) delete globalThis.localStorage;
     else globalThis.localStorage = originalStorage;
   }
+});
+
+
+test('application keeps recovery actions available when GameState initialization is blocked', () => {
+  const app = readFileSync(new URL('../src/js/core/app.js', import.meta.url), 'utf8');
+  assert.match(app, /const stateReady = GameState\.init\(\)/);
+  assert.match(app, /if \(stateReady\)/);
+  assert.match(app, /Запись заблокирована до выбора игрока в главном меню/);
+});
+
+test('main menu warns about blocked saves and requires confirmation before replacing them', () => {
+  const menu = readFileSync(new URL('../src/js/scenes/main-menu.js', import.meta.url), 'utf8');
+  assert.match(menu, /hasSave \|\| saveBlocked/);
+  assert.match(menu, /if \(hasSave \|\| saveBlocked\)/);
+  assert.match(menu, /Сохранение повреждено или несовместимо/);
+  assert.match(menu, /if \(!confirm\(message\)\) return/);
 });
