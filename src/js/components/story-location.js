@@ -52,7 +52,14 @@ export function renderStoryLocation(container, config) {
     if (action.requiresDay && GameState.campaign.day < action.requiresDay) return;
     const catalog = action.clue;
     if (!catalog) return;
-    GameState.addClue(catalog);
-    container.querySelector('#story-location-result').textContent = 'Материал добавлен в дело.';
+    const saved = GameState.addClue(catalog);
+    const result = container.querySelector('#story-location-result');
+    if (!saved && !GameState.hasClue(clue)) {
+      result.textContent = 'Не удалось сохранить материал. Прогресс не изменён — попробуйте ещё раз.';
+      result.setAttribute('role', 'alert');
+      return;
+    }
+    result.textContent = 'Материал добавлен в дело.';
+    result.setAttribute('role', 'status');
   });
 }
