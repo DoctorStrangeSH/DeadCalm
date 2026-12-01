@@ -91,3 +91,44 @@ test('the complete five-day investigation survives a fresh-session reload after 
     Object.assign(GameState, previous);
   }
 });
+
+
+test('real investigation mutations survive a fresh GameState session reload', () => {
+  const previous = Object.fromEntries(stateKeys.map(key => [key, GameState[key]]));
+  const store = installStorage();
+
+  try {
+    resetInMemoryState();
+    assert.equal(GameState.init(), true);
+
+    assert.equal(GameState.addClue({
+      id: 'reload-proof-clue',
+      name: 'Письмо из архива',
+      category: 'document',
+      description: 'Проверка сохранения реального действия',
+      location: 'Архив',
+      quality: 97
+    }), true);
+    GameState.setFlag('choice_anna_respected_boundary', true);
+    GameState.updateRelationship('anna_holt', 12);
+    assert.ok(GameState.recordMiniGameResult({
+      type: 'film-restoration',
+      outcome: 'success',
+      quality: 97
+    }));
+
+    resetInMemoryState();
+    assert.equal(GameState.init(), true, 'the application must rebuild state from persisted browser storage');
+
+    assert.equal(GameState.hasClue('reload-proof-clue'), true);
+    assert.equal(GameState.getClue('reload-proof-clue').quality, 97);
+    assert.equal(GameState.hasFlag('choice_anna_respected_boundary'), true);
+    assert.equal(GameState.getRelationship('anna_holt').trust, 62);
+    assert.equal(GameState.getRelationship('anna_holt').met, true);
+    assert.equal(GameState.miniGameProgress['film-restoration'].attempts, 1);
+    assert.equal(GameState.miniGameProgress['film-restoration'].bestQuality, 97);
+  } finally {
+    store.restore();
+    Object.assign(GameState, previous);
+  }
+});
