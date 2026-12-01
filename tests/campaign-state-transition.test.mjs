@@ -103,11 +103,12 @@ test('failed new-investigation reset restores the complete previous state includ
     GameState.settings = { musicVolume: 0.2, sfxVolume: 0.8, textSpeed: 'fast' };
     GameState.saveBlocked = false;
     GameState.saveStatus = 'valid';
+    const expected = Object.fromEntries(keys.map(key => [key, structuredClone(GameState[key])]));
     Storage.save = () => false;
     Storage.removeBackup = () => { backupRemoved = true; };
 
     assert.equal(GameState.reset(), false);
-    for (const key of keys) assert.deepEqual(GameState[key], key === 'settings' ? previous[key] : GameState[key]);
+    for (const key of keys) assert.deepEqual(GameState[key], expected[key], key + ' must be restored after failed reset');
     assert.equal(GameState.saveStatus, 'valid');
     assert.equal(GameState.campaign.day, 4);
     assert.equal(GameState.currentCase.clues[0].id, 'last-clue');
