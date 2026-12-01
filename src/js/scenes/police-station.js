@@ -641,7 +641,10 @@ export function render(container, data) {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const catalog = await response.json();
       if (!catalog[clueId]) throw new Error('Архивный документ не найден');
-      GameState.addClue(catalog[clueId]);
+      const clueSaved = GameState.addClue(catalog[clueId]);
+      if (!clueSaved && !GameState.hasClue(clueId)) {
+        throw new Error('Не удалось сохранить архивный документ');
+      }
       refreshOldCase();
       refreshOldCaseOrder();
       refreshOldCaseSignature();
