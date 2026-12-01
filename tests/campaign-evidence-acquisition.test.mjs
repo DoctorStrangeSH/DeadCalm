@@ -114,16 +114,45 @@ test('the first-day court-call clue requires the documented report/autopsy contr
   }
 });
 
-test('scene-only mandatory clues have a real acquisition action in the authored scene', () => {
+test('scene-only mandatory clues are wired to reachable player actions', () => {
   const crimeScene = readFileSync(new URL('../src/js/scenes/crime-scene.js', import.meta.url), 'utf8');
   const portScene = readFileSync(new URL('../src/js/scenes/port.js', import.meta.url), 'utf8');
 
-  assert.match(crimeScene, /id: 'judge_appointment_card'/);
-  assert.match(crimeScene, /GameState\.addClue\(\{[\s\S]*?id: 'judge_appointment_card'/);
-  assert.match(portScene, /addPortClue\(\{\s*id: 'belladonna_invoice'/);
-  assert.match(portScene, /invoice\.id = 'btn-port-invoice'/);
-  assert.match(portScene, /if \(GameState\.campaign\.day >= 5\) \{/);
-  assert.match(portScene, /addPortClue\(markusStatement, meet,/);
+  assert.match(crimeScene, /getElementById\('btn-zone-desk'\)\.addEventListener\('click'/,
+    'the desk hotspot must have a live click handler');
+  const deskAction = crimeScene.slice(
+    crimeScene.indexOf("getElementById('btn-zone-desk')"),
+    crimeScene.indexOf('async function inspectCourtRecord')
+  );
+  assert.match(deskAction, /GameState\.addClue\(\{[\s\S]*?id: 'judge_appointment_card'/,
+    'the desk action must award the appointment card through GameState');
+  assert.match(deskAction, /refreshOldCaseCrosscheck\(\)/,
+    'the acquired document must refresh the old-case crosscheck');
+
+  const invoiceAction = portScene.slice(
+    portScene.indexOf("invoice.id = 'btn-port-invoice'"),
+    portScene.indexOf('if (GameState.campaign.day >= 5)')
+  );
+  assert.match(invoiceAction, /invoice\.addEventListener\('click'/,
+    'the pharmacy ledger control must respond to a player click');
+  assert.match(invoiceAction, /addPortClue\(\{\s*id: 'belladonna_invoice'/,
+    'the click must persist the actual pharmacy evidence');
+  assert.match(invoiceAction, /actions\.appendChild\(invoice\)/,
+    'the interactive control must be attached to the visible location');
+
+  const finaleAction = portScene.slice(
+    portScene.indexOf('if (GameState.campaign.day >= 5)'),
+    portScene.indexOf('function renderEndingChoices')
+  );
+  assert.match(finaleAction, /actions\.appendChild\(meet\)/,
+    'the Markus encounter must be exposed in the day-five location');
+  assert.match(finaleAction, /meet\.addEventListener\('click'/);
+  assert.match(finaleAction, /!addPortClue\(markusStatement, meet,/,
+    'the confrontation must stop if Markus testimony cannot be saved');
+  assert.ok(finaleAction.indexOf('!addPortClue(markusStatement, meet,') <
+    finaleAction.indexOf('recordSocialEvent'),
+    'the direct-observation event must only be recorded after testimony is saved');
+  assert.match(finaleAction, /id: 'event-markus-sebastian-final-confrontation'/);
 });
 
 test('the two independent day-four evidence routes are actually wired to their minigames and quality thresholds', () => {
