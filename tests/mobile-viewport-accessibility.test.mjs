@@ -13,3 +13,11 @@ test('mobile viewport preserves pinch zoom for accessibility', () => {
   assert.doesNotMatch(viewport, /user-scalable\s*=\s*no/i);
   assert.doesNotMatch(viewport, /maximum-scale\s*=\s*1(?:\.0)?/i);
 });
+
+
+test('mobile layout uses the dynamic viewport when the browser supports it', () => {
+  const styles = readFileSync(new URL('../src/css/main.css', import.meta.url), 'utf8');
+  assert.match(styles, /@supports\s*\(height:\s*100dvh\)/);
+  assert.match(styles, /body\s*\{\s*height:\s*100dvh;/);
+  assert.match(styles, /#game-root\s*\{\s*min-height:\s*100dvh;/);
+});
