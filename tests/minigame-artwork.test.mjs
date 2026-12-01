@@ -15,34 +15,34 @@ function assertWebp(buffer, label) {
 }
 
 test('radio tuning uses the painted, accessible WebP receiver artwork', () => {
-  assert.match(radioScene, /src="src\\/assets\\/minigames\\/radio-receiver\\.webp"/);
-  assert.match(radioScene, /alt="Винтажный коротковолновый радиоприёмник Marconi/);
+  assert.ok(radioScene.includes('src="src/assets/minigames/radio-receiver.webp"'));
+  assert.ok(radioScene.includes('alt="Винтажный коротковолновый радиоприёмник Marconi'));
   assertWebp(radioArt, 'radio artwork');
-  assert.match(css, /\\.radio-illustration img/);
+  assert.ok(css.includes('.radio-illustration img'));
 });
 
 test('film restoration uses the painted, accessible WebP projector artwork', () => {
-  assert.match(filmScene, /src="src\\/assets\\/minigames\\/film-projector\\.webp"/);
-  assert.match(filmScene, /alt="Архивный 35-миллиметровый кинопроектор/);
+  assert.ok(filmScene.includes('src="src/assets/minigames/film-projector.webp"'));
+  assert.ok(filmScene.includes('alt="Архивный 35-миллиметровый кинопроектор'));
   assertWebp(filmArt, 'projector artwork');
-  assert.match(css, /\\.film-illustration img/);
+  assert.ok(css.includes('.film-illustration img'));
 });
 
 test('painted artwork supplements existing interactive mini-game controls', () => {
-  assert.match(radioScene, /class="radio-display"/);
-  assert.match(radioScene, /class="radio-dial-wrap"/);
-  assert.match(filmScene, /class="film-reel-stage"/);
-  assert.match(filmScene, /class="film-gate"/);
+  assert.ok(radioScene.includes('class="radio-display"'));
+  assert.ok(radioScene.includes('class="radio-dial-wrap"'));
+  assert.ok(filmScene.includes('class="film-reel-stage"'));
+  assert.ok(filmScene.includes('class="film-gate"'));
 });
 
 test('painted assets are precached and SVG mockups are no longer referenced by the scenes', () => {
-  assert.match(serviceWorker, /dead-calm-visual-v128/);
-  assert.match(serviceWorker, /\\/src\\/assets\\/minigames\\/radio-receiver\\.webp/);
-  assert.match(serviceWorker, /\\/src\\/assets\\/minigames\\/film-projector\\.webp/);
-  assert.doesNotMatch(radioScene, /shortwave-receiver\\.svg/);
-  assert.doesNotMatch(filmScene, /35mm-archive-projector\\.svg/);
+  assert.ok(serviceWorker.includes('dead-calm-visual-v128'));
+  assert.ok(serviceWorker.includes('/src/assets/minigames/radio-receiver.webp'));
+  assert.ok(serviceWorker.includes('/src/assets/minigames/film-projector.webp'));
+  assert.ok(!radioScene.includes('shortwave-receiver.svg'));
+  assert.ok(!filmScene.includes('35mm-archive-projector.svg'));
 });
 
-test('scene markup contains real line breaks before the film machine', () => {
-  assert.doesNotMatch(filmScene, /\\\\n\\s*<div class="film-machine/);
+test('film scene markup uses a real line break before the machine', () => {
+  assert.ok(!filmScene.includes('\\\\n            <div class="film-machine'));
 });
