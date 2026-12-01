@@ -96,7 +96,7 @@ export function render(container) {
         </div>
 
         <!-- Информация о сохранении -->
-        ${hasSave
+        ${hasSave || saveBlocked
           ? '<p class="text-center ' + (saveBlocked ? 'text-amber-500' : 'text-gray-600') + ' text-xs mt-6" role="status">' + saveInfo + '</p>'
           : '<p class="text-center text-gray-700 text-xs mt-6">Нет сохранений</p>'
         }
@@ -169,10 +169,12 @@ export function render(container) {
     // Инициализируем аудио (требуется взаимодействие пользователя)
     Audio.init(GameState.settings);
 
-    // Если есть сохранение — спрашиваем подтверждение
-    if (hasSave) {
-      var confirmed = confirm('У вас есть сохранение. Начать новую игру? Весь прогресс будет потерян.');
-      if (!confirmed) return;
+    // Require explicit confirmation before replacing either a valid or blocked save.
+    if (hasSave || saveBlocked) {
+      var message = saveBlocked
+        ? 'Сохранение повреждено или несовместимо. Начать новую игру и заменить его? Сначала убедитесь, что у вас есть экспортная копия, если она нужна.'
+        : 'У вас есть сохранение. Начать новую игру? Весь прогресс будет потерян.';
+      if (!confirm(message)) return;
     }
 
     // === ПОЛНЫЙ СБРОС ВСЕГО ===
