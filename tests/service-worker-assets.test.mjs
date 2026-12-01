@@ -61,7 +61,7 @@ test('authored mechanical watch illustration is included in the offline precache
   assert.ok(match);
   const assets = JSON.parse(match[1]);
   assert.ok(assets.includes('/src/assets/minigames/mechanical-watch.svg'));
-  assert.match(source, /dead-calm-visual-v127/);
+  assert.match(source, /dead-calm-visual-v128/);
 });
 
 test('authored PWA icons are included in the Service Worker precache', async () => {
@@ -81,7 +81,7 @@ test('story-gated mini-game modules are included in the offline precache', async
   const assets = JSON.parse(match[1]);
   assert.ok(assets.includes('/src/js/components/minigame-lock-screen.js'));
   assert.ok(assets.includes('/src/js/systems/minigame-access.js'));
-  assert.match(source, /dead-calm-visual-v127/);
+  assert.match(source, /dead-calm-visual-v128/);
 });
 
 
@@ -146,7 +146,7 @@ test('radio and film authored hardware illustrations are included in the offline
   const match = source.match(/const ASSETS = (\[[\s\S]*?\]);/);
   assert.ok(match);
   const assets = JSON.parse(match[1]);
-  assert.ok(assets.includes('/src/assets/minigames/shortwave-receiver.svg'));
-  assert.ok(assets.includes('/src/assets/minigames/35mm-archive-projector.svg'));
-  assert.match(source, /dead-calm-visual-v127/);
+  assert.ok(assets.includes('/src/assets/minigames/radio-receiver.webp'));
+  assert.ok(assets.includes('/src/assets/minigames/film-projector.webp'));
+  assert.match(source, /dead-calm-visual-v128/);
 });
