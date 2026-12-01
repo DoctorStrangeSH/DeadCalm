@@ -27,3 +27,12 @@ test('continue still restores the saved state before navigating to the office', 
   assert.ok(continueHandler.indexOf("Events.emit('navigate', { scene: 'office' })") > continueHandler.indexOf('GameState.init()'));
   assert.match(continueHandler, /if \(GameState\.init\(\) === false\)/);
 });
+
+
+test('completed case summary names the chosen ending and makes replay available', () => {
+  assert.match(menu, /const endingLabel = GameState\.campaign\?\.ending === 'open_case'/);
+  assert.match(menu, /'Открытое дело'/);
+  assert.match(menu, /'Цена молчания'/);
+  assert.match(menu, /Можно начать расследование заново/);
+  assert.match(menu, /endingSummary \+ ' · Улик: '/);
+});
