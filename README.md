@@ -119,6 +119,7 @@ CI запускает ту же команду на Node.js 22 при push в ma
 | [Character Art Direction](docs/CHARACTER_ART_DIRECTION.md) | Правила работы с портретами шести персонажей |
 | [Post-1.0 Backlog](docs/POST_1.0_BACKLOG.md) | Идеи, отложенные до выхода версии 1.0.0 |
 | [Repository Cleanup](docs/REPOSITORY_CLEANUP_RU.md) | Техническая чистота, аудит и release QA |
+| [Release Acceptance](docs/RELEASE_1.0_ACCEPTANCE_RU.md) | Конечный ручной чек-лист прохождения, PWA и desktop/mobile |
 
 ## Правила разработки
 
