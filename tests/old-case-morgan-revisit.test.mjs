@@ -39,3 +39,19 @@ test('precinct persists revisit and offers same archival clue through either pat
   assert.match(scene, /GameState\.setFlag\('court_old_case_morgan_revisit', saved\)/);
   assert.match(cache, /old-case-morgan-revisit\.js/);
 });
+
+
+test('archive document retrieval treats a failed clue save as a retryable action', () => {
+  const scene = readFileSync(new URL('../src/js/scenes/police-station.js', import.meta.url), 'utf8');
+  const start = scene.indexOf('async function retrieveOldCaseDocument');
+  const end = scene.indexOf('\n  oldCaseRegister.addEventListener', start);
+  const action = scene.slice(start, end);
+
+  assert.match(action, /const clueSaved = GameState\.addClue\(catalog\[clueId\]\)/);
+  assert.match(action, /if \(!clueSaved && !GameState\.hasClue\(clueId\)\) \{\s*throw new Error\('Не удалось сохранить архивный документ'\);\s*\}/);
+  assert.match(action, /catch \(error\) \{\s*button\.disabled = false;/,
+    'a failed save must re-enable the archive request button');
+  assert.ok(action.indexOf('if (!clueSaved && !GameState.hasClue(clueId))') <
+    action.indexOf('refreshOldCase();'),
+    'the scene must not refresh as though an unsaved clue was acquired');
+});
