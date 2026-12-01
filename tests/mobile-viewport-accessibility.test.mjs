@@ -21,3 +21,13 @@ test('mobile layout uses the dynamic viewport when the browser supports it', () 
   assert.match(styles, /body\s*\{\s*height:\s*100dvh;/);
   assert.match(styles, /#game-root\s*\{\s*min-height:\s*100dvh;/);
 });
+
+
+test('mobile cinematic dialogue respects safe areas and keeps its content scrollable', () => {
+  const styles = readFileSync(new URL('../src/css/art-direction.css', import.meta.url), 'utf8');
+  assert.match(styles, /@media\(max-width:600px\)\s*\{[\s\S]*?\.cinematic-dialog-overlay\s*\{[\s\S]*?env\(safe-area-inset-top\)/);
+  assert.match(styles, /\.cinematic-dialog\s*\{[\s\S]*?max-height:calc\(100dvh - env\(safe-area-inset-top\) - env\(safe-area-inset-bottom\) - 16px\)/);
+  assert.match(styles, /\.cinematic-dialog-content\s*\{[\s\S]*?env\(safe-area-inset-left\)/);
+  assert.match(styles, /\.cinematic-dialog\s*\{[\s\S]*?overscroll-behavior:contain/);
+  assert.match(styles, /\.cinematic-dialog \.dialog-text,[\s\S]*?overflow-wrap:anywhere/);
+});
