@@ -1470,3 +1470,16 @@ body {
 .radio-illustration figcaption,.film-illustration figcaption{margin-top:.35rem;color:#b7a982;text-align:center;font:.56rem 'Courier New',monospace;letter-spacing:.16em}
 .film-illustration{border-color:#69766b;background:linear-gradient(145deg,#1d2b2b,#0b1518 78%)}
 @media(max-width:520px){.radio-illustration,.film-illustration{padding:.55rem;margin-bottom:.7rem}.radio-illustration img,.film-illustration img{max-height:170px}.radio-illustration figcaption,.film-illustration figcaption{font-size:.48rem}}
+
+
+/* Prefer the dynamic viewport on mobile browsers so browser chrome and
+   installed-PWA display modes do not clip the scene height. */
+@supports (height: 100dvh) {
+  body {
+    height: 100dvh;
+  }
+
+  #game-root {
+    min-height: 100dvh;
+  }
+}
