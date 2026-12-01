@@ -606,3 +606,32 @@ body { background:#071015; color:#d3d5cc; }
   .notebook-note-detail .dialog-content > .flex:last-child { display:grid; grid-template-columns:1fr; }
   .notebook-note-detail .dialog-btn { width:100%; }
 }
+
+
+/* Respect mobile safe areas while keeping the interrogation panel fully usable
+   on notched phones and standalone PWA windows. */
+@media(max-width:600px) {
+  .cinematic-dialog-overlay {
+    padding:
+      max(8px, env(safe-area-inset-top))
+      max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+  }
+  .cinematic-dialog {
+    width:100%;
+    max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
+    overscroll-behavior:contain;
+  }
+  .cinematic-dialog-content {
+    padding:
+      max(16px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
+  }
+  .cinematic-dialog .dialog-text,
+  .cinematic-dialog .dialog-btn {
+    overflow-wrap:anywhere;
+  }
+}
