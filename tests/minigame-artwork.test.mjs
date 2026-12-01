@@ -36,7 +36,7 @@ test('painted artwork supplements existing interactive mini-game controls', () =
 });
 
 test('painted assets are precached and SVG mockups are no longer referenced by the scenes', () => {
-  assert.ok(serviceWorker.includes('dead-calm-visual-v128'));
+  assert.ok(serviceWorker.includes('dead-calm-visual-v129'));
   assert.ok(serviceWorker.includes('/src/assets/minigames/radio-receiver.webp'));
   assert.ok(serviceWorker.includes('/src/assets/minigames/film-projector.webp'));
   assert.ok(!radioScene.includes('shortwave-receiver.svg'));
