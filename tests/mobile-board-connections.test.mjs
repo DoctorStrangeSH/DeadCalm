@@ -35,3 +35,16 @@ test('saved board order is restored when the investigation board renders', () =>
   assert.match(source, /const savedBoardOrder = Array\.isArray\(GameState\.currentCase\.boardOrder\)/);
   assert.match(source, /clues\.sort\(\(a, b\) =>/);
 });
+
+
+test('investigation board switches to readable one-column cards on narrow phones', () => {
+  assert.match(styles, /@media\(max-width:900px\)\s*\{[\s\S]*?\.investigation-board \.board-clues\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr)\)/);
+  assert.match(styles, /@media\(max-width:420px\)\s*\{[\s\S]*?\.investigation-board \.board-clues\s*\{[^}]*grid-template-columns:1fr/);
+  assert.match(styles, /@media\(max-width:900px\)\s*\{[\s\S]*?\.investigation-board \.board-clue-card\s*\{[^}]*position:relative;[^}]*width:100%;[^}]*height:auto/);
+  assert.match(styles, /@media\(max-width:900px\)\s*\{[\s\S]*?\.investigation-board \.board-lines\s*\{ display:none; \}/);
+});
+
+test('investigation board search controls collapse before they can overflow on phones', () => {
+  assert.match(styles, /@media\(max-width:900px\)\s*\{[\s\S]*?\.investigation-board \.board-search\s*\{ grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);/);
+  assert.match(styles, /@media\(max-width:480px\)\s*\{[\s\S]*?\.investigation-board \.board-search\s*\{ grid-template-columns:1fr;/);
+});
