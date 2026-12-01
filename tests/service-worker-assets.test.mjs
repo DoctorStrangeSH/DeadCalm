@@ -150,3 +150,13 @@ test('radio and film authored hardware illustrations are included in the offline
   assert.ok(assets.includes('/src/assets/minigames/film-projector.webp'));
   assert.match(source, /dead-calm-visual-v128/);
 });
+
+
+test('PWA manifest does not lock the installed game to portrait orientation', async () => {
+  const manifest = JSON.parse(await readFile(resolve(root, 'manifest.json'), 'utf8'));
+  assert.notEqual(manifest.orientation, 'portrait',
+    'the release checklist requires both portrait and landscape mobile acceptance');
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.icons.some(icon => icon.src === 'assets/icons/icon-192.svg'));
+  assert.ok(manifest.icons.some(icon => icon.src === 'assets/icons/icon-512.svg'));
+});
