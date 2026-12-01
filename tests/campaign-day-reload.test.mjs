@@ -61,7 +61,16 @@ test('the complete five-day investigation survives a fresh-session reload after 
     assert.equal(GameState.init(), true);
     for (let day = 1; day <= 4; day += 1) {
       for (const id of dayEvidence[day]) {
-        if (!GameState.hasClue(id)) GameState.currentCase.clues.push({ id, name: id });
+        if (!GameState.hasClue(id)) {
+          assert.equal(GameState.addClue({
+            id,
+            name: id,
+            category: 'document',
+            description: 'Маршрутная улика дня ' + day,
+            location: 'campaign-route-test',
+            day
+          }), true, id + ' must be acquired through the production clue API');
+        }
       }
 
       assert.equal(
