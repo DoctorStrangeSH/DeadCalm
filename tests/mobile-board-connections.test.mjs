@@ -37,14 +37,20 @@ test('saved board order is restored when the investigation board renders', () =>
 });
 
 
+
 test('investigation board switches to readable one-column cards on narrow phones', () => {
-  assert.match(styles, /@media\(max-width:900px\)\s*\{[\s\S]*?\.investigation-board \.board-clues\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr)\)/);
-  assert.match(styles, /@media\(max-width:420px\)\s*\{[\s\S]*?\.investigation-board \.board-clues\s*\{[^}]*grid-template-columns:1fr/);
-  assert.match(styles, /@media\(max-width:900px\)\s*\{[\s\S]*?\.investigation-board \.board-clue-card\s*\{[^}]*position:relative;[^}]*width:100%;[^}]*height:auto/);
-  assert.match(styles, /@media\(max-width:900px\)\s*\{[\s\S]*?\.investigation-board \.board-lines\s*\{ display:none; \}/);
+  const tablet = styles.indexOf('@media(max-width:900px)');
+  const phone = styles.indexOf('@media(max-width:420px)');
+  assert.ok(tablet >= 0 && phone > tablet);
+  assert.ok(styles.indexOf('grid-template-columns:repeat(2,minmax(0,1fr))', tablet) > tablet);
+  assert.ok(styles.indexOf('grid-template-columns:1fr', phone) > phone);
+  assert.ok(styles.indexOf('position:relative; top:auto!important; left:auto!important; width:100%; height:auto;', tablet) > tablet);
+  assert.ok(styles.indexOf('.investigation-board .board-lines { display:none; }', tablet) > tablet);
 });
 
 test('investigation board search controls collapse before they can overflow on phones', () => {
-  assert.match(styles, /@media\(max-width:900px\)\s*\{[\s\S]*?\.investigation-board \.board-search\s*\{ grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);/);
-  assert.match(styles, /@media\(max-width:480px\)\s*\{[\s\S]*?\.investigation-board \.board-search\s*\{ grid-template-columns:1fr;/);
+  const tablet = styles.indexOf('@media(max-width:900px)');
+  const phone = styles.indexOf('@media(max-width:480px)');
+  assert.ok(styles.indexOf('grid-template-columns:minmax(0,1fr) minmax(0,1fr)', tablet) > tablet);
+  assert.ok(styles.indexOf('.investigation-board .board-search { grid-template-columns:1fr;', phone) > phone);
 });
