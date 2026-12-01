@@ -152,7 +152,7 @@ test('scene-only mandatory clues are wired to reachable player actions', () => {
   assert.ok(finaleAction.indexOf('!addPortClue(markusStatement, meet,') <
     finaleAction.indexOf('recordSocialEvent'),
     'the direct-observation event must only be recorded after testimony is saved');
-  assert.match(finaleAction, /id: 'event-markus-sebastian-final-confrontation'/);
+  assert.match(finaleAction, /const encounterId = 'event-markus-sebastian-final-confrontation'/);
 });
 
 test('the two independent day-four evidence routes are actually wired to their minigames and quality thresholds', () => {
