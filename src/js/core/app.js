@@ -19,10 +19,16 @@ async function init() {
   // 1. Восстанавливаем сохранённое состояние до запуска сцен и систем.
   // Главное меню и все последующие системы должны видеть один и тот же загруженный GameState.
   try {
-    GameState.init();
-    console.log('[App] Состояние игры восстановлено.');
-    console.log('[App] Память NPC: ' + Object.keys(GameState.npcMemory || {}).length);
-    console.log('[App] Улики: ' + (GameState.currentCase?.clues?.length || 0));
+    const stateReady = GameState.init();
+    if (stateReady) {
+      console.log('[App] Состояние игры восстановлено.');
+      console.log('[App] Память NPC: ' + Object.keys(GameState.npcMemory || {}).length);
+      console.log('[App] Улики: ' + (GameState.currentCase?.clues?.length || 0));
+    } else {
+      // Keep the main menu available for explicit recovery/import/reset actions,
+      // but never treat a blocked or incompatible save as a fresh campaign.
+      console.warn('[App] Сохранение не восстановлено. Запись заблокирована до выбора игрока в главном меню.');
+    }
   } catch (error) {
     console.error('[App] Не удалось восстановить сохранение:', error);
     throw error;
