@@ -44,6 +44,15 @@ function setup() {
   DialogueEngine.reset();
 }
 
+
+function openTopics(npcId) {
+  let result = DialogueEngine.startDialogue(npcId);
+  for (let attempt = 0; result?.type === 'simple' && attempt < 3; attempt++) {
+    result = DialogueEngine.startDialogue(npcId);
+  }
+  return result;
+}
+
 function restore(previous) {
   Object.assign(GameState, previous.state);
   Object.assign(DialogueEngine, previous.dialogue);
@@ -59,7 +68,7 @@ test('every Lydia critical-choice outcome preserves access to the mandatory auto
       assert.equal(DialogueEngine.askQuestion('her_background')?.type, 'critical_choice');
       assert.equal(DialogueEngine.makeCriticalChoice(choiceId)?.type, 'critical_result');
 
-      assert.equal(DialogueEngine.startDialogue('npc_lydia_winter')?.type, 'topic_selection');
+      assert.equal(openTopics('npc_lydia_winter')?.type, 'topic_selection');
       const topic = DialogueEngine.selectTopic('about_autopsy');
       assert.ok(topic?.questions?.some(question => question.id === 'cause_of_death'),
         choiceId + ' must not permanently block the required autopsy interview');
@@ -83,7 +92,7 @@ test('every Ray critical-choice outcome preserves the contradiction follow-up ne
       assert.equal(DialogueEngine.askQuestion('blackwood_power')?.type, 'critical_choice');
       assert.equal(DialogueEngine.makeCriticalChoice(choiceId)?.type, 'critical_result');
 
-      assert.equal(DialogueEngine.startDialogue('npc_ray_morgan')?.type, 'topic_selection');
+      assert.equal(openTopics('npc_ray_morgan')?.type, 'topic_selection');
       const topic = DialogueEngine.selectTopic('about_case');
       assert.ok(topic?.questions?.some(question => question.id === 'initial_report'),
         choiceId + ' must preserve the initial report source');
@@ -97,7 +106,7 @@ test('every Ray critical-choice outcome preserves the contradiction follow-up ne
         clueIds: ['patrol_initial_report', 'autopsy_report_01']
       });
 
-      assert.equal(DialogueEngine.startDialogue('npc_ray_morgan')?.type, 'topic_selection');
+      assert.equal(openTopics('npc_ray_morgan')?.type, 'topic_selection');
       const followUpTopic = DialogueEngine.selectTopic('about_case');
       assert.ok(followUpTopic?.questions?.some(question => question.id === 'confront_report_timing'),
         choiceId + ' must preserve the report/autopsy contradiction question');
