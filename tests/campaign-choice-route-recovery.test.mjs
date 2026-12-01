@@ -125,3 +125,49 @@ test('every Ray critical-choice outcome preserves the contradiction follow-up ne
     restore(previous);
   }
 });
+
+
+test('Marta, Thomas, Anna and Sebastian choices never block their mandatory case evidence', () => {
+  const previous = snapshot();
+  const scenarios = [
+    { npc: 'npc_marta_hayes', question: 'marta_publication_risk', topic: 'about_source',
+      clue: 'marta_source_envelope', choices: ['marta_protect_source', 'marta_demand_publish'] },
+    { npc: 'npc_father_thomas', question: 'thomas_fear', topic: 'about_letter',
+      clue: 'matthews_letter', choices: ['thomas_preserve_context', 'thomas_threaten_publication'] },
+    { npc: 'npc_anna_holt', question: 'anna_box_trust', topic: 'about_markus',
+      clue: 'anna_markus_items', choices: ['anna_respect_boundary', 'anna_take_box'] },
+    { npc: 'npc_sebastian_blackwood', question: 'sebastian_judge', topic: 'about_port',
+      clue: 'port_cargo_ledger', choices: ['sebastian_request_record', 'sebastian_reject_framing'] }
+  ];
+
+  try {
+    for (const scenario of scenarios) {
+      for (const choiceId of scenario.choices) {
+        setup();
+        assert.equal(DialogueEngine.startDialogue(scenario.npc)?.type, 'first_meeting');
+        assert.equal(DialogueEngine.startDialogue(scenario.npc)?.type, 'topic_selection');
+        const prompt = DialogueEngine.askQuestion(scenario.question);
+        assert.equal(prompt?.type, 'critical_choice', scenario.npc + '/' + choiceId);
+        assert.equal(DialogueEngine.makeCriticalChoice(choiceId)?.type, 'critical_result');
+
+        const topics = openTopics(scenario.npc);
+        assert.equal(topics?.type, 'topic_selection',
+          scenario.npc + '/' + choiceId + ' must return to ordinary dialogue topics');
+        const selected = DialogueEngine.selectTopic(scenario.topic);
+        assert.ok(selected?.questions?.some(question => question.id &&
+          dialogues[scenario.npc].topics[scenario.topic].responses.some(response =>
+            response.id === question.id && response.gives_clue === scenario.clue)),
+          scenario.npc + '/' + choiceId + ' must retain the mandatory evidence question');
+
+        const evidenceQuestion = dialogues[scenario.npc].topics[scenario.topic].responses
+          .find(response => response.gives_clue === scenario.clue);
+        const result = DialogueEngine.askQuestion(evidenceQuestion.id);
+        assert.equal(result?.addedClue?.id, scenario.clue,
+          scenario.npc + '/' + choiceId + ' must still award ' + scenario.clue);
+        assert.equal(GameState.hasClue(scenario.clue), true);
+      }
+    }
+  } finally {
+    restore(previous);
+  }
+});
