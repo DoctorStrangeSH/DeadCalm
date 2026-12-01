@@ -6,7 +6,6 @@
   "background_color": "#0a0a0a",
   "theme_color": "#111111",
   "description": "Детективный триллер в портовом городе",
-  "orientation": "portrait",
   "icons": [
     {
       "src": "assets/icons/icon-192.svg",
