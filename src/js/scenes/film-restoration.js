@@ -35,7 +35,8 @@ export function render(container) {
         </header>
         <div class="film-workspace">
           <div class="film-machine-column">
-            <figure class="film-illustration"><img src="src/assets/minigames/35mm-archive-projector.svg" alt="Архивный 35-миллиметровый кинопроектор с двумя катушками и оптическим объективом"><figcaption>BLACKFORD OPTICAL · MODEL 35 / 1949</figcaption></figure>\n            <div class="film-machine ${safe?'transport-running':''}">
+            <figure class="film-illustration"><img src="src/assets/minigames/film-projector.webp" alt="Архивный 35-миллиметровый кинопроектор с двумя катушками и оптическим объективом"><figcaption>BLACKFORD OPTICAL · MODEL 35 / 1949</figcaption></figure>
+            <div class="film-machine ${safe?'transport-running':''}">
               <div class="film-machine-top"><span>BLACKFORD OPTICAL</span><span>MODEL 35 / 1949</span></div>
               <div class="film-reel-stage">
                 <div class="film-reel reel-left"><i></i><b></b></div>

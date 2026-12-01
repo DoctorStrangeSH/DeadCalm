@@ -28,7 +28,7 @@ export function render(container) {
         </header>
         <div class="radio-layout">
           <div class="radio-hardware">
-            <figure class="radio-illustration"><img src="src/assets/minigames/shortwave-receiver.svg" alt="Винтажный коротковолновый радиоприёмник Marconi с деревянным корпусом, латунной шкалой и динамиком"><figcaption>MARCONI FIELD RECEIVER · MODEL 87</figcaption></figure>
+            <figure class="radio-illustration"><img src="src/assets/minigames/radio-receiver.webp" alt="Винтажный коротковолновый радиоприёмник Marconi с деревянным корпусом, латунной шкалой и динамиком"><figcaption>MARCONI FIELD RECEIVER · MODEL 87</figcaption></figure>
             <div class="radio-brand">MARCONI <span>FIELD RECEIVER</span></div>
             <div class="radio-display">
               <div class="radio-display-label">FREQUENCY / MHz</div>
