@@ -620,7 +620,8 @@ export var GameState = {
       miniGameProgress: this.miniGameProgress,
       notebook: this.notebook,
       settings: this.settings,
-      saveBlocked: this.saveBlocked
+      saveBlocked: this.saveBlocked,
+      saveStatus: this.saveStatus
     };
 
     // An explicit reset may replace an incompatible save, but the old state
