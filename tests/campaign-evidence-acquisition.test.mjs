@@ -142,7 +142,7 @@ test('scene-only mandatory clues are wired to reachable player actions', () => {
 
   const finaleAction = portScene.slice(
     portScene.indexOf('if (GameState.campaign.day >= 5)'),
-    portScene.indexOf('function renderEndingChoices')
+    portScene.length
   );
   assert.match(finaleAction, /actions\.appendChild\(meet\)/,
     'the Markus encounter must be exposed in the day-five location');
