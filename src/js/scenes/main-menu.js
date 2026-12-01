@@ -28,8 +28,16 @@ export function render(container) {
         : campaignStatus.canAdvance
           ? 'Можно завершить текущий день'
           : 'Осталось обязательных доказательств: ' + campaignStatus.missing.length;
+    const endingLabel = GameState.campaign?.ending === 'open_case'
+      ? 'Открытое дело'
+      : GameState.campaign?.ending === 'price_of_silence'
+        ? 'Цена молчания'
+        : '';
+    const endingSummary = campaignStatus.complete && endingLabel
+      ? ' · Финал: ' + endingLabel + ' · Можно начать расследование заново'
+      : '';
     saveInfo = 'День ' + day + ' из 5 · ' + progressLabel +
-      ' · Улик: ' + cluesCount + ' · Заметок: ' + notesCount;
+      endingSummary + ' · Улик: ' + cluesCount + ' · Заметок: ' + notesCount;
   } else if (saveBlocked) {
     saveInfo = 'Сохранение повреждено или создано более новой версией. Продолжение временно заблокировано.';
   }
