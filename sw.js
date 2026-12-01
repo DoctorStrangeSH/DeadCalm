@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dead-calm-visual-v128';
+const CACHE_NAME = 'dead-calm-visual-v129';
 const ASSETS = [
   "/",
   "/index.html",
